@@ -8,31 +8,33 @@ const contactAction = {
 
 export const headerContent: HeaderContent = {
   navItems: [
-    { href: "#offers", label: "Offers" },
-    { href: "#process", label: "Method" },
-    { href: "#proof", label: "Public work" },
+    { href: "#proof", label: "Our products" },
+    { href: "#process", label: "Our approach" },
+    { href: "#offers", label: "Support" },
+    { href: "https://notabot.srcabc.com/", label: "Notabot" },
     { href: "#contact", label: "Contact" },
   ],
-  secondaryAction: { href: "#process", label: "Process" },
+  secondaryAction: { href: "/notabot", label: "About Notabot" },
   contactAction,
 };
 
 export const footerContent: FooterContent = {
   summary:
-    "Testing software ideas, building working prototypes, and shipping the finished system.",
+    "Cybersecurity products and support from the team behind Notabot.",
   note:
-    "Founder-led. No inflated claims. Specialized in critical phases and full execution.",
+    "Our own products, built with security in mind and supported by their makers.",
   links: [
-    { href: "#offers", label: "Offers" },
-    { href: "#process", label: "Method" },
-    { href: "#proof", label: "Public work" },
+    { href: "#proof", label: "Our products" },
+    { href: "#process", label: "Our approach" },
+    { href: "#offers", label: "Support" },
+    { href: "/notabot", label: "Notabot case study" },
     { href: "#contact", label: "Contact" },
     { href: "/privacy", label: "Privacy" },
   ],
   references: [
-    { href: "https://github.com/kelaci/orthos", label: "GitHub — ORTHOS →" },
-    { href: "https://prism.srcabc.com/", label: "Prism →" },
-    { href: "https://notabot.srcabc.com/", label: "notabot →" },
+    { href: "https://github.com/kelaci/orthos", label: "GitHub — ORTHOS" },
+    { href: "https://prism.srcabc.com/", label: "Prism" },
+    { href: "https://notabot.srcabc.com/", label: "Notabot" },
   ],
   contactAction,
 };

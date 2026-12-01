@@ -7,6 +7,8 @@ interface Props {
 }
 
 const { content } = Astro.props;
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 
 <section id="proof">
@@ -46,8 +48,8 @@ const { content } = Astro.props;
                     <a
                       class="terminal-link"
                       href={item.link.href}
-                      rel="noreferrer"
-                      target="_blank"
+                      rel={isExternal(item.link.href) ? "noreferrer" : undefined}
+                      target={isExternal(item.link.href) ? "_blank" : undefined}
                     >
                       {item.link.label}
                     </a>

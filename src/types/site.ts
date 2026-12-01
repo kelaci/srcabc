@@ -55,6 +55,7 @@ export interface HeroMetric {
   label: string;
   title: string;
   description: string;
+  link?: ActionLink;
 }
 
 export interface CoreCard {
@@ -71,8 +72,6 @@ export interface HeroContent {
   intro: string;
   primaryAction: ActionLink;
   secondaryAction: ActionLink;
-  signalLabel: string;
-  signalItems: string[];
   metrics: HeroMetric[];
   statusChips: string[];
   panelLabel: string;
@@ -80,7 +79,7 @@ export interface HeroContent {
   panelKicker: string;
   panelCopy: string;
   coreCards: CoreCard[];
-  panelNote: string;
+  panelAction: ActionLink;
 }
 
 export interface OfferTab {
@@ -108,20 +107,14 @@ export interface OffersSectionContent extends SectionIntroContent {
   items: Offer[];
 }
 
-export interface ProcessStep {
-  index: string;
+export interface ResearchArea {
   label: string;
-  title: string;
-  description: string;
-  deliverable: string;
-  duration: string;
-  bullets: string[];
+  question: string;
+  answer: string;
 }
 
-export type ProcessPhase = "research" | "proto" | "arch" | "build";
-
 export interface ProcessSectionContent extends SectionIntroContent {
-  steps: ProcessStep[];
+  areas: ResearchArea[];
 }
 
 export interface ProblemSectionContent extends SectionIntroContent {
@@ -176,6 +169,114 @@ export interface ContactSectionContent {
   description: string;
   pills: string[];
   person: ContactPerson;
+}
+
+export interface PanelStep {
+  index: string;
+  label: string;
+  detail: string;
+}
+
+export interface NotabotHeroContent {
+  eyebrow: string;
+  titleLead: string;
+  titleAccent: string;
+  intro: string;
+  primaryAction: ActionLink;
+  secondaryAction: ActionLink;
+  signalLabel: string;
+  signalItems: string[];
+  metrics: HeroMetric[];
+  statusChips: string[];
+  panelLabel: string;
+  panelTitle: string;
+  panelCopy: string;
+  panelSteps: PanelStep[];
+  panelNote: string;
+}
+
+export interface NotabotProblemContent extends SectionIntroContent {
+  lines: string[];
+  conclusion: string;
+  refusalLabel: string;
+  refusals: string[];
+}
+
+export interface NumberedStep {
+  index: string;
+  title: string;
+  description: string;
+}
+
+export interface NotabotMechanismContent extends SectionIntroContent {
+  steps: NumberedStep[];
+}
+
+export interface EngineeringItem {
+  title: string;
+  description: string;
+}
+
+export interface NotabotEngineeringContent extends SectionIntroContent {
+  items: EngineeringItem[];
+}
+
+export interface StackRow {
+  name: string;
+  responsibility: string;
+}
+
+export interface NotabotStackContent extends SectionIntroContent {
+  caption: string;
+  rows: StackRow[];
+}
+
+export interface EvidenceItem {
+  title: string;
+  description: string;
+  link?: ActionLink;
+}
+
+export interface NotabotEvidenceContent extends SectionIntroContent {
+  publicLabel: string;
+  publicItems: EvidenceItem[];
+  absentLabel: string;
+  absentItems: string[];
+  note: string;
+}
+
+export interface MakerPerson {
+  name: string;
+  role: string;
+  initials: string;
+  photo?: string;
+  photoAlt?: string;
+}
+
+export interface MethodRow {
+  label: string;
+  title: string;
+  description: string;
+}
+
+export interface NotabotMakersContent extends SectionIntroContent {
+  creed: string;
+  people: MakerPerson[];
+  workBullets: string[];
+  email: ActionLink;
+  method: MethodRow[];
+}
+
+export interface NotabotPageData {
+  description: string;
+  hero: NotabotHeroContent;
+  problem: NotabotProblemContent;
+  mechanism: NotabotMechanismContent;
+  engineering: NotabotEngineeringContent;
+  stack: NotabotStackContent;
+  evidence: NotabotEvidenceContent;
+  makers: NotabotMakersContent;
+  contact: ContactSectionContent;
 }
 
 export interface HomePageData {

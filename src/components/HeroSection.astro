@@ -33,17 +33,6 @@ const icons: Record<HeroContent["coreCards"][number]["icon"], string> = {
         <a class="button-ghost" href={content.secondaryAction.href}>{content.secondaryAction.label}</a>
       </div>
 
-      <div class="signal-strip">
-        <strong>{content.signalLabel}</strong>
-        <div class="signal-list">
-          {
-            content.signalItems.map((item) => (
-              <span class="pill">{item}</span>
-            ))
-          }
-        </div>
-      </div>
-
       <div class="hero-proof">
         {
           content.metrics.map((metric) => (
@@ -51,6 +40,7 @@ const icons: Record<HeroContent["coreCards"][number]["icon"], string> = {
               <div class="label">{metric.label}</div>
               <strong>{metric.title}</strong>
               <p>{metric.description}</p>
+              {metric.link && <a class="detail-link" href={metric.link.href}>{metric.link.label}</a>}
             </div>
           ))
         }
@@ -102,8 +92,21 @@ const icons: Record<HeroContent["coreCards"][number]["icon"], string> = {
       </div>
 
       <div class="panel-note">
-        <strong>Ideal case:</strong> {content.panelNote}
+        <a class="detail-link" href={content.panelAction.href}>{content.panelAction.label}</a>
       </div>
     </aside>
   </div>
 </section>
+
+<style>
+  .detail-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .metric .detail-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+  }
+</style>

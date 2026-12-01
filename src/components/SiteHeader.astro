@@ -6,16 +6,29 @@ interface Props {
 }
 
 const { content } = Astro.props;
+const pathname = Astro.url.pathname;
+
+const resolveHref = (href: string) =>
+  href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
+const isCurrent = (href: string) =>
+  href.startsWith("/") && pathname.replace(/\/$/, "") === href.replace(/\/$/, "");
 ---
 
 <div class="nav-wrap">
   <div class="container nav">
-    <a class="brand" href="#top" aria-label="srcabc home">src<span>abc</span>.com</a>
+    <a
+      class="brand"
+      href={pathname === "/" ? "#top" : "/"}
+      aria-label="srcabc home">src<span>abc</span>.com</a
+    >
 
     <nav class="nav-links" aria-label="Primary">
       {
         content.navItems.map((item) => (
-          <a href={item.href} data-nav-link>{item.label}</a>
+          <a
+            href={resolveHref(item.href)}
+            data-nav-link
+            aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
         ))
       }
     </nav>
@@ -23,7 +36,7 @@ const { content } = Astro.props;
     <div class="nav-actions">
       {
         content.secondaryAction && (
-          <a class="button-ghost" href={content.secondaryAction.href}>{content.secondaryAction.label}</a>
+          <a class="button-ghost" href={resolveHref(content.secondaryAction.href)}>{content.secondaryAction.label}</a>
         )
       }
       <a class="button" href={content.contactAction.href}>{content.contactAction.label}</a>
@@ -45,7 +58,10 @@ const { content } = Astro.props;
   <nav class="nav-mobile container" data-nav-mobile id="navMobile" aria-label="Mobile" hidden>
     {
       content.navItems.map((item) => (
-        <a href={item.href} data-nav-link>{item.label}</a>
+        <a
+          href={resolveHref(item.href)}
+          data-nav-link
+          aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
       ))
     }
     <a href={content.contactAction.href}>{content.contactAction.label}</a>

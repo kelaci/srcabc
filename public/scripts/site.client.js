@@ -176,7 +176,12 @@ const initActiveNavState = () => {
     });
 
     navLinks.forEach((link) => {
-      const match = link.getAttribute("href") === `#${currentId}`;
+      const href = link.getAttribute("href") || "";
+      if (!href.startsWith("#")) {
+        return;
+      }
+
+      const match = href === `#${currentId}`;
       link.classList.toggle("active", match);
       if (match) {
         link.setAttribute("aria-current", "location");
